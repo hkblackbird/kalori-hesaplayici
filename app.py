@@ -2,7 +2,7 @@ import streamlit as st
 import google.generativeai as genai
 from PIL import Image
 
-genai.configure(api_key="AIzaSyDeXDp73O312PRHmYj_KBYuPU8ca_8QAaY")
+genai.configure(api_key=st.secrets["AIzaSyDeXDp73O312PRHmYj_KBYuPU8ca_8QAaY"])
 model = genai.GenerativeModel("gemini-2.5-flash")
 
 st.set_page_config(page_title="Kalori Hesaplayıcı", page_icon="🍽️", layout="centered")
