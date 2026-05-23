@@ -1,4 +1,3 @@
-
 import streamlit as st
 import google.generativeai as genai
 from PIL import Image
@@ -42,17 +41,25 @@ if foto:
     st.image(img, use_container_width=True)
     st.divider()
 
+    porsiyon = st.number_input("Porsiyon (gram) — boş bırakırsan AI tahmin eder", min_value=0, max_value=2000, value=0, step=10)
+
     if st.button("🔍 Analiz Et"):
+        if porsiyon > 0:
+            porsiyon_text = f"Kullanıcı {porsiyon} gram yediğini belirtiyor. Buna göre kesin kalori hesapla."
+        else:
+            porsiyon_text = "Porsiyonu fotoğraftan tahmin et."
+
         with st.spinner("Yemeğin analiz ediliyor..."):
             result = model.generate_content([
-                """
+                f"""
                 Bu yemek fotoğrafını analiz et.
                 Eğer Türk yemeği ise Türk mutfağı porsiyonlarına göre hesapla.
                 Yabancı yemekse genel porsiyona göre hesapla.
+                {porsiyon_text}
 
                 Türkçe olarak şunları ver:
                 - Yemeğin adı
-                - Tahmini porsiyon (gram)
+                - Porsiyon (gram)
                 - Kalori (kcal)
                 - Protein (g)
                 - Karbonhidrat (g)
@@ -62,9 +69,4 @@ if foto:
                 img
             ])
 
-        st.markdown(f'''<div class="result-box">{result.text}</div>''', unsafe_allow_html=True)
-
-        col1, col2, col3 = st.columns(3)
-        col1.metric("Durum", "✅ Tamamlandı")
-        col2.metric("Model", "Gemini 2.5")
-        col3.metric("Dil", "Türkçe")
+        st.markdown(f'<div class="result-box">{result.text}</div>', unsafe_allow_html=True)
